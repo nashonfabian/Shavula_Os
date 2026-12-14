@@ -2,7 +2,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
-        android:label="shavula_os"
+        android:label="SHAVULA OS"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

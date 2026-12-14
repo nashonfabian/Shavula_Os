@@ -74,6 +74,15 @@ class _LoginPageState extends State<LoginPage> {
                   emailCtrl.text,
                   passwordCtrl.text,
                 );
+                try {
+                  final prefs = await SharedPreferences.getInstance();
+                  await prefs.setString(
+                    _registeredEmailKey,
+                    emailCtrl.text.trim().toLowerCase(),
+                  );
+                } catch (_) {
+                  // Login succeeds even if the optional email prefill cannot be saved.
+                }
                 if (dialogContext.mounted) Navigator.of(dialogContext).pop();
                 _goToHome(result);
               } catch (e) {

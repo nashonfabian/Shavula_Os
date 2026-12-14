@@ -194,10 +194,13 @@ class AuthHelper {
     if (user == null) throw Exception('Kuingia hakukufanikiwa.');
 
     final existing = await DatabaseHelper.instance.getUserByEmail(cleanEmail);
+    final metadataFullName = user.userMetadata?['full_name'];
+    final fullName = (existing?['full_name'] as String?) ??
+        (metadataFullName is String ? metadataFullName : null);
     final passwordHash = await _hashPassword(password);
     await DatabaseHelper.instance.insertOrUpdate('users', {
       'id': user.id,
-      'full_name': existing?['full_name'],
+      'full_name': fullName,
       'email': cleanEmail,
       'password_hash': passwordHash,
       'created_at': existing?['created_at'] ?? DateTime.now().toIso8601String(),
@@ -210,7 +213,7 @@ class AuthHelper {
     return AuthResult(
       userId: user.id,
       email: cleanEmail,
-      fullName: existing?['full_name'] as String?,
+      fullName: fullName,
       wasOffline: false,
     );
   }
